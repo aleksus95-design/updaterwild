@@ -61,7 +61,7 @@
     "zh": {
       "title": "SCUM Official Launcher 用户协议",
       "subtitle": "清楚说明启动器会做什么。",
-      "body": "DUNE Launcher 仅用于连接 DUNE 服务器并管理 SCUM 客户端模组文件。\n\n## 启动器功能\n- 仅从项目的公开 GitHub 仓库下载模组和更新。\n- 仅创建、替换和删除由启动器管理的模组文件。\n- 在本地保存 SCUM 路径、语言、启动模式、模组设置和已接受的协议版本。\n- 检查 SCUM 网络连接，以确保只能进入 DUNE 服务器。\n\n## 隐私\n启动器不会上传程序列表、截图、剪贴板内容、用户文件或电脑内容。\n\n使用启动器即表示玩家同意遵守 SCUM、Steam 和 DUNE 服务器规则。"
+      "body": "SCUM Official Launcher 仅用于连接 SCUM Official Server MOD #1 - Russia 服务器并管理 SCUM 客户端模组文件。\n\n## 启动器功能\n- 仅从项目的公开 GitHub 仓库下载模组和更新。\n- 仅创建、替换和删除由启动器管理的模组文件。\n- 在本地保存 SCUM 路径、语言、启动模式、模组设置和已接受的协议版本。\n- 检查 SCUM 网络连接，以确保只能进入 SCUM Official Server MOD #1 - Russia 服务器。\n\n## 隐私\n启动器不会上传程序列表、截图、剪贴板内容、用户文件或电脑内容。\n\n使用启动器即表示玩家同意遵守 SCUM、Steam 和 SCUM Official Server MOD #1 - Russia 服务器规则。"
     }
   }
 }

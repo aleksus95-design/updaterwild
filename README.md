@@ -2,6 +2,8 @@
 
 [Скачать MIDWAY.exe](https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.11.22.3018/MIDWAY.exe) · [Установщик](https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.11.22.3018/MIDWAY-Setup.exe) · [Наш сайт](https://scumned.ru/)
 
+[Deutschsprachige Anleitung für MIDWAY unter Windows](https://scumned.ru/de/)
+
 Старый лаунчер получает обновление **2026.11.22.3018**, Rust 1.0.0 — **1.0.8**.
 
 MIDWAY 1.0.8 — моды обновляются отдельно от лаунчера.
