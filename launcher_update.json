@@ -1,16 +1,16 @@
 {
-  "version": "2026.11.22.3018",
+  "version": "2026.12.11.3020",
   "channel": "plain",
-  "url": "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.11.22.3018/MIDWAY.exe",
+  "url": "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.11.3020/MIDWAY.exe",
   "urls": [
-    "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.11.22.3018/MIDWAY.exe",
+    "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.11.3020/MIDWAY.exe",
     "https://raw.githubusercontent.com/aleksus95-design/updaterwild/main/MIDWAY.exe"
   ],
-  "sha256": "3e9b3759d9fd16f81974eef387fed366035b0d710729b003f324ad2e21f12f49",
-  "size": 30887936,
-  "notes": "MIDWAY 1.0.8: актуальные моды PvE/PvP автоматически читаются с GitHub. Добавление, замена и удаление PAK больше не требуют обновления лаунчера.",
+  "sha256": "9574d37fe14db01ef857dc763486e3dd401f0443e7c188d9458196f273bfca58",
+  "size": 31807488,
+  "notes": "Исправлено обновление Pets и других модов при отсутствии старой копии в кэше. В настройках можно проверить выбранный комплект PvE или PvP без запуска игры. Закройте SCUM перед обновлением.",
   "mandatory": false,
   "package_format": "exe",
   "launch_exe": "MIDWAY.exe",
-  "published_at": "2026-11-22T18:35:19Z"
+  "published_at": "2026-12-11T21:00:21Z"
 }
