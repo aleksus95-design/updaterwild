@@ -1,13 +1,13 @@
 {
-  "version": "1.0.10",
-  "notes": "Исправлено обновление Pets и других модов при отсутствии старой копии в кэше. В настройках можно проверить выбранный комплект PvE или PvP без запуска игры. Закройте SCUM перед обновлением.",
-  "pub_date": "2026-12-11T21:00:21Z",
+  "version": "1.0.11",
+  "notes": "Ускорена проверка при обновлении отдельных модов. Исправлена докачка после паузы и при сбоях загрузки по частям. Закройте SCUM перед обновлением.",
+  "pub_date": "2026-12-11T22:13:56Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.11.3020/MIDWAY.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUV2xtQVVYbGhrRlYzZThHSjF4SkpZQnFDOE51WVh1UWIvc1RuQVJONlZlNlhYQ3Y2ZjNCVnZVOEFHY0t2OFc1ckNDVlJzY0NVaGdINDBzeW94TGM2bXZhUUFqdnVpeWdZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDIyNjgxCWZpbGU6TUlEV0FZLmV4ZQl2ZXJzaW9uOjEuMC4xMApYZzJNME5DbkFkYjRVaEZVSG55V0hORE1xQWhIK0Q4L3dJb2RCSXFoWmltaDFpOUFadzZyVTU1N2xkL0QvbWN2d0R0REFqSnJyUEpqcUVqMzFCNHdBQT09Cg==",
-      "sha256": "9574d37fe14db01ef857dc763486e3dd401f0443e7c188d9458196f273bfca58",
-      "size": 31807488,
+      "url": "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.12.3021/MIDWAY.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUV2xtQVVYbGhrRlo3UVduUzdnbjdTdWhNRWJ5ZHNTbGtXOTN0MXdTemJYRGw4MDVFOW5DZzE0UU81QmJxTjdMazE2b3hRWDhOT1g1aThWYmgydUVvM2NFUVFvUnFiNEFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDI3MTQ3CWZpbGU6TUlEV0FZLmV4ZQl2ZXJzaW9uOjEuMC4xMQpLSWFQUDB2M3lxaVUrM3ZHQ3oxMWZmTE54UDhYSENYRmp5Q2xmOVU2VjVJV2VGWEc1Z296VHRwL2NxWHZjTXpJTnlxZnRLSzJrcWNUOU0yTnVoZHRDdz09Cg==",
+      "sha256": "1bc85ce5fdb31709501f4c1b1082c49a0457666aa0dc3a0113c69ee887eaa698",
+      "size": 31913984,
       "mirrors": [
         "https://raw.githubusercontent.com/aleksus95-design/updaterwild/main/MIDWAY.exe"
       ]
