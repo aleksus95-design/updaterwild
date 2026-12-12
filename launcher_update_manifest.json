@@ -1,16 +1,16 @@
 {
-  "version": "2026.12.12.3021",
+  "version": "2026.12.12.3022",
   "channel": "plain",
-  "url": "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.12.3021/MIDWAY.exe",
+  "url": "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.12.3022/MIDWAY.exe",
   "urls": [
-    "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.12.3021/MIDWAY.exe",
+    "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.12.3022/MIDWAY.exe",
     "https://raw.githubusercontent.com/aleksus95-design/updaterwild/main/MIDWAY.exe"
   ],
-  "sha256": "1bc85ce5fdb31709501f4c1b1082c49a0457666aa0dc3a0113c69ee887eaa698",
-  "size": 31913984,
-  "notes": "Ускорена проверка при обновлении отдельных модов. Исправлена докачка после паузы и при сбоях загрузки по частям. Закройте SCUM перед обновлением.",
+  "sha256": "2466029f02f7ecc0dab93c35fb90cbff1f7900e3e4d2ea1f585ff5cf0061a698",
+  "size": 32056320,
+  "notes": "Новая карта South R53 для PvP и ускоренная загрузка крупных файлов. При выборе South устанавливается отдельный SCUM.exe с резервной копией. Перед обновлением закройте игру.",
   "mandatory": false,
   "package_format": "exe",
   "launch_exe": "MIDWAY.exe",
-  "published_at": "2026-12-11T22:13:56Z"
+  "published_at": "2026-12-12T19:09:19Z"
 }

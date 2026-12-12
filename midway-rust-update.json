@@ -1,13 +1,13 @@
 {
-  "version": "1.0.11",
-  "notes": "Ускорена проверка при обновлении отдельных модов. Исправлена докачка после паузы и при сбоях загрузки по частям. Закройте SCUM перед обновлением.",
-  "pub_date": "2026-12-11T22:13:56Z",
+  "version": "1.0.12",
+  "notes": "Новая карта South R53 для PvP и ускоренная загрузка крупных файлов. При выборе South устанавливается отдельный SCUM.exe с резервной копией. Перед обновлением закройте игру.",
+  "pub_date": "2026-12-12T19:09:19Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.12.3021/MIDWAY.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUV2xtQVVYbGhrRlo3UVduUzdnbjdTdWhNRWJ5ZHNTbGtXOTN0MXdTemJYRGw4MDVFOW5DZzE0UU81QmJxTjdMazE2b3hRWDhOT1g1aThWYmgydUVvM2NFUVFvUnFiNEFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDI3MTQ3CWZpbGU6TUlEV0FZLmV4ZQl2ZXJzaW9uOjEuMC4xMQpLSWFQUDB2M3lxaVUrM3ZHQ3oxMWZmTE54UDhYSENYRmp5Q2xmOVU2VjVJV2VGWEc1Z296VHRwL2NxWHZjTXpJTnlxZnRLSzJrcWNUOU0yTnVoZHRDdz09Cg==",
-      "sha256": "1bc85ce5fdb31709501f4c1b1082c49a0457666aa0dc3a0113c69ee887eaa698",
-      "size": 31913984,
+      "url": "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.12.3022/MIDWAY.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUV2xtQVVYbGhrRlRCVmtFcTRVdkhwV3RTVjd1VC9jUGdzWUt6VnpFWWZtZTdSNHFkNEw0MWZZOGFMQ3JGRXJYcHA4dHFBQS90aFhZbkg2WkI2OXNMOEdxY2M2ZWJ5SkFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTAyNDE2CWZpbGU6TUlEV0FZLmV4ZQl2ZXJzaW9uOjEuMC4xMgpxeXJOVWxyQjlBVlJrM0liM1o5MWp6UFVsRWVHeTA0bUlLQldMZEkrR3B5WlVTUUg3cExxRm9VckJucHRyZHo0anlWaTRvdFd5bFR0OXhjemJ4S2NEUT09Cg==",
+      "sha256": "2466029f02f7ecc0dab93c35fb90cbff1f7900e3e4d2ea1f585ff5cf0061a698",
+      "size": 32056320,
       "mirrors": [
         "https://raw.githubusercontent.com/aleksus95-design/updaterwild/main/MIDWAY.exe"
       ]
