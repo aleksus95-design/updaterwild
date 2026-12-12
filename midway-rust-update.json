@@ -1,13 +1,13 @@
 {
-  "version": "1.0.12",
-  "notes": "Новая карта South R53 для PvP и ускоренная загрузка крупных файлов. При выборе South устанавливается отдельный SCUM.exe с резервной копией. Перед обновлением закройте игру.",
-  "pub_date": "2026-12-12T19:09:19Z",
+  "version": "1.0.13",
+  "notes": "Карта South теперь обновляется отдельно при выборе «Новая карта». Версия R55 для PvP R9 заменяет R53. Закройте SCUM перед обновлением.",
+  "pub_date": "2026-12-12T23:14:54Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.12.3022/MIDWAY.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUV2xtQVVYbGhrRlRCVmtFcTRVdkhwV3RTVjd1VC9jUGdzWUt6VnpFWWZtZTdSNHFkNEw0MWZZOGFMQ3JGRXJYcHA4dHFBQS90aFhZbkg2WkI2OXNMOEdxY2M2ZWJ5SkFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTAyNDE2CWZpbGU6TUlEV0FZLmV4ZQl2ZXJzaW9uOjEuMC4xMgpxeXJOVWxyQjlBVlJrM0liM1o5MWp6UFVsRWVHeTA0bUlLQldMZEkrR3B5WlVTUUg3cExxRm9VckJucHRyZHo0anlWaTRvdFd5bFR0OXhjemJ4S2NEUT09Cg==",
-      "sha256": "2466029f02f7ecc0dab93c35fb90cbff1f7900e3e4d2ea1f585ff5cf0061a698",
-      "size": 32056320,
+      "url": "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.13.3023/MIDWAY.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUV2xtQVVYbGhrRmN1TmFFMzcyVTQ5U0F3QkJWM2cxOGFQUUIwL0k1VEhpNXFuMnBVcEhDRGdZSE9iaEhKT0ZRdWdNRU1DdURHc0ZYS3JEMXJzdXh0M2hZbmJ4ajN6TkEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTE3MjE3CWZpbGU6TUlEV0FZLmV4ZQl2ZXJzaW9uOjEuMC4xMwpmMFpLSkZMaHhXOFpXOFFvYitZb0RNc2s3WXU4eUMrTWYrZXd1MnplTWFNelFpOHp0TXFJYjhCenBmKzU5SEdFRG04MExML3NEL0pSUjRsODl5RVhBQT09Cg==",
+      "sha256": "924bb2399dfe34a542cf9a8e9f039c308960ca998389f21ac2cca2926393b409",
+      "size": 32125952,
       "mirrors": [
         "https://raw.githubusercontent.com/aleksus95-design/updaterwild/main/MIDWAY.exe"
       ]
