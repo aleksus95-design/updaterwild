@@ -1,13 +1,13 @@
 {
-  "version": "1.0.13",
-  "notes": "Карта South теперь обновляется отдельно при выборе «Новая карта». Версия R55 для PvP R9 заменяет R53. Закройте SCUM перед обновлением.",
-  "pub_date": "2026-12-12T23:14:54Z",
+  "version": "1.0.14",
+  "notes": "MIDWAY 1.0.14: отдельные панели запуска South PvP/PvE, карты R70.1 и общий новый EXE. Закройте SCUM перед обновлением.",
+  "pub_date": "2026-12-14T19:45:23Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.13.3023/MIDWAY.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUV2xtQVVYbGhrRmN1TmFFMzcyVTQ5U0F3QkJWM2cxOGFQUUIwL0k1VEhpNXFuMnBVcEhDRGdZSE9iaEhKT0ZRdWdNRU1DdURHc0ZYS3JEMXJzdXh0M2hZbmJ4ajN6TkEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTE3MjE3CWZpbGU6TUlEV0FZLmV4ZQl2ZXJzaW9uOjEuMC4xMwpmMFpLSkZMaHhXOFpXOFFvYitZb0RNc2s3WXU4eUMrTWYrZXd1MnplTWFNelFpOHp0TXFJYjhCenBmKzU5SEdFRG04MExML3NEL0pSUjRsODl5RVhBQT09Cg==",
-      "sha256": "924bb2399dfe34a542cf9a8e9f039c308960ca998389f21ac2cca2926393b409",
-      "size": 32125952,
+      "url": "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.14.3024/MIDWAY.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUV2xtQVVYbGhrRmI1S0Z3MVVia2xldHIrcGhpWmtHTVNpUUNwS2JOWGNoZUFMQmthSUcrYUQvWUhCcXMwc1lDS2lvaFhPUzkwTjNRZHluSkJIVDhGa21kUzNLOWNLS3dBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Mjc2Nzc4CWZpbGU6TUlEV0FZLmV4ZQl2ZXJzaW9uOjEuMC4xNApSZ3RyeFY5RjJTRnJiczZyTXJQVDU3ZFgvbmRYS040eHFVZVI2VGxydmxVWURvbWVGM0hrVkVHTDZhcHRaK3EwTTM2QitTYzAvTDNIMjRsVmdpUkZDdz09Cg==",
+      "sha256": "e6fa71ee75c31249823c4b1c6d50ad45c1b56693a6877ef03f1b60fcb7eff97c",
+      "size": 32132096,
       "mirrors": [
         "https://raw.githubusercontent.com/aleksus95-design/updaterwild/main/MIDWAY.exe"
       ]
