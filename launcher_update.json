@@ -1,16 +1,16 @@
 {
-  "version": "2026.12.17.3026",
+  "version": "2026.12.17.3027",
   "channel": "plain",
-  "url": "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.17.3026/MIDWAY.exe",
+  "url": "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.17.3027/MIDWAY.exe",
   "urls": [
-    "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.17.3026/MIDWAY.exe",
+    "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.17.3027/MIDWAY.exe",
     "https://raw.githubusercontent.com/aleksus95-design/updaterwild/main/MIDWAY.exe"
   ],
-  "sha256": "09d451abadb952fd7f7503912dbb7472581739ce4c46e9f4a80e191b4548dc88",
-  "size": 34533888,
-  "notes": "MIDWAY 1.0.16 устанавливает карту South R70.5 и совместимый SCUM.exe для PvE, HARD и PvP. Для обновления закройте игру. Настройки сохранятся.",
+  "sha256": "7e350c1b05c858c6d8128a5cea00f52bd5751509df0f607e51bc61afdbad90f6",
+  "size": 34573824,
+  "notes": "В South исправили дублирование карты по M и обрезку зон у границы старого острова. Сохранены изменения пустыни и бункера Б03, а также диапазон меток игроков ±30 км.\n\nЗакройте SCUM и обновите MIDWAY до 1.0.17. При запуске с новой картой лаунчер установит карту и совместимый SCUM.exe. Имя файла карты осталось прежним. Отдельный Zones UI не требуется.",
   "mandatory": false,
   "package_format": "exe",
   "launch_exe": "MIDWAY.exe",
-  "published_at": "2026-12-17T19:00:00Z"
+  "published_at": "2026-12-17T19:56:53Z"
 }

@@ -1,9 +1,9 @@
-# MIDWAY 1.0.16 · South R70.5
+# MIDWAY 1.0.17 · South R70.5.1
 
-[Скачать MIDWAY.exe](https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.17.3026/MIDWAY.exe) · [Установщик Windows x64](https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.17.3026/MIDWAY-Setup.exe) · [Сайт](https://scumned.ru/)
+MIDWAY теперь получает подписанный список совместимых карт и версий SCUM.exe. Следующие исправления South для этой сборки игры можно будет доставлять через обычную проверку файлов.
 
-Перед обновлением закройте SCUM. Обновите MIDWAY до версии 1.0.16 и выберите запуск с новой картой для PvE, HARD или PvP.
+[Скачать MIDWAY.exe](https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.17.3027/MIDWAY.exe) · [Установщик Windows x64](https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.17.3027/MIDWAY-Setup.exe) · [Сайт](https://scumned.ru/)
 
-Лаунчер проверяет размер и SHA-256 карты и совместимого SCUM.exe, заменяет прежнюю карту и сохраняет настройки. Для R70.5 диапазон координат меток игроков расширен до ±30 км. При несовпадении версий клиента и сервера метки могут смещаться.
+В South исправили дублирование карты по M и обрезку зон у границы старого острова. Сохранены изменения пустыни и бункера Б03, а также диапазон меток игроков ±30 км.
 
-Зоны уже встроены в карту. Отдельный пакет зон устанавливать не нужно. Исправлены растительность на краю пустыни и стык у бункера Б03.
+Закройте SCUM и обновите MIDWAY до 1.0.17. При запуске с новой картой лаунчер установит карту и совместимый SCUM.exe. Имя файла карты осталось прежним. Отдельный Zones UI не требуется.
