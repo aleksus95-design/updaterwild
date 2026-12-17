@@ -1,16 +1,16 @@
 {
-  "version": "2026.12.16.3025",
+  "version": "2026.12.17.3026",
   "channel": "plain",
-  "url": "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.16.3025/MIDWAY.exe",
+  "url": "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.17.3026/MIDWAY.exe",
   "urls": [
-    "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.16.3025/MIDWAY.exe",
+    "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.17.3026/MIDWAY.exe",
     "https://raw.githubusercontent.com/aleksus95-design/updaterwild/main/MIDWAY.exe"
   ],
-  "sha256": "91978d1149ef2f829f717592007b540e5e8913cf91e1395d3bd3392a06cdea95",
-  "size": 34533376,
-  "notes": "MIDWAY 1.0.15: HARD PvE, комплект HARD R6 (29 модов без банка), новая карта и общий EXE. Закройте SCUM перед обновлением.",
+  "sha256": "09d451abadb952fd7f7503912dbb7472581739ce4c46e9f4a80e191b4548dc88",
+  "size": 34533888,
+  "notes": "MIDWAY 1.0.16 устанавливает карту South R70.5 и совместимый SCUM.exe для PvE, HARD и PvP. Для обновления закройте игру. Настройки сохранятся.",
   "mandatory": false,
   "package_format": "exe",
   "launch_exe": "MIDWAY.exe",
-  "published_at": "2026-12-16T20:25:48Z"
+  "published_at": "2026-12-17T19:00:00Z"
 }

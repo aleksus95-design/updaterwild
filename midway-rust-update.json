@@ -1,13 +1,13 @@
 {
-  "version": "1.0.15",
-  "notes": "MIDWAY 1.0.15: HARD PvE, комплект HARD R6 (29 модов без банка), новая карта и общий EXE. Закройте SCUM перед обновлением.",
-  "pub_date": "2026-12-16T20:25:48Z",
+  "version": "1.0.16",
+  "notes": "MIDWAY 1.0.16 устанавливает карту South R70.5 и совместимый SCUM.exe для PvE, HARD и PvP. Для обновления закройте игру. Настройки сохранятся.",
+  "pub_date": "2026-12-17T19:00:00Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.16.3025/MIDWAY.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUV2xtQVVYbGhrRldyempRdG00czkyYVV1d0ZsN1RHczJxNjZOaUlnRDk1anJMK0pST2ZrSzV0SHpYcU9ZVWlML1Q5NkZCZ1QzSnJ0Q25mRFU5L1F1R0cyYSt3cHBXTEFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDUxNjI0CWZpbGU6TUlEV0FZLmV4ZQl2ZXJzaW9uOjEuMC4xNQpXYWFlTWxDUHM0NXp6MHhkUFBqZnE0RDA1TUNWaGViWURzTk9UOFA0UEhEc3d6V0dISzNLTFhIVFNwVHVhdndpWlBhaEtwU3RQTS9WcVp1QkpaM05BZz09Cg==",
-      "sha256": "91978d1149ef2f829f717592007b540e5e8913cf91e1395d3bd3392a06cdea95",
-      "size": 34533376,
+      "url": "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.17.3026/MIDWAY.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUV2xtQVVYbGhrRmE5UWpmMmN4RmdBVHZjU3E4S0swLzJxVCtaL2hDL25nTUxBN1dBU2Z3bmFwYU8vS01sei9KdnZOZGNLam5BKzdHekxWcDJIaEFBTDRuQzFLWUZ4ZndBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTMwODcxCWZpbGU6TUlEV0FZLmV4ZQl2ZXJzaW9uOjEuMC4xNgpvU1V5U0lSd0NSYW9hYnlNVkpPNS9aZ3NaOGQ5V3BtTkNmN1kxMFpCd1lJcFZJUnVkZHh0cU15Qno1RWRxek5TTmdSNkF4emxPWkRScnNGdXhDL2tCZz09Cg==",
+      "sha256": "09d451abadb952fd7f7503912dbb7472581739ce4c46e9f4a80e191b4548dc88",
+      "size": 34533888,
       "mirrors": [
         "https://raw.githubusercontent.com/aleksus95-design/updaterwild/main/MIDWAY.exe"
       ]
