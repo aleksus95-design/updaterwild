@@ -1,16 +1,16 @@
 {
-  "version": "2026.12.20.3029",
+  "version": "2026.12.20.3030",
   "channel": "plain",
-  "url": "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.20.3029/MIDWAY.exe",
+  "url": "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.20.3030/MIDWAY.exe",
   "urls": [
-    "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.20.3029/MIDWAY.exe",
+    "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.20.3030/MIDWAY.exe",
     "https://raw.githubusercontent.com/aleksus95-design/updaterwild/main/MIDWAY.exe"
   ],
-  "sha256": "8451f1a0acf9b7a7a760a2d1d4447e819e9ee0137ea779383884803707d0b86d",
-  "size": 34803200,
-  "notes": "В MIDWAY 1.0.19 моды и карту South можно удалить по отдельности.\n\n«Удалить моды» убирает установленные моды MIDWAY и их проверенные резервные копии, включая последний откат. Карта и SCUM.exe остаются на месте. Для следующей игры с модами потребуется загрузка.\n\n«Удалить карту South» убирает карту и возвращает штатный SCUM.exe. Обычные моды остаются на месте.\n\nПосле удаления лаунчер показывает количество файлов и объём удалённых данных. Изменённые комплекты защищены от удаления. Обе кнопки требуют подтверждения и не затрагивают сохранения.\n\nПеред обновлением закройте SCUM.",
+  "sha256": "360a7f9f558022dc7b6964baf898af379075eee9dcc4b4ff28a00ab6165323a8",
+  "size": 34852864,
+  "notes": "В MIDWAY 1.0.20 при удалении обычных модов видно, какой комплект и файл проверяет лаунчер и сколько данных уже прочитано. Проверка изменённых комплектов завершается раньше. Такие файлы остаются в резерве.\n\nКрестик и Alt+F4 останавливают проверку. Если лаунчер уже меняет файлы, окно закроется после завершения текущего действия. Уже удалённые комплекты не восстанавливаются.\n\nПосле удаления кнопки доступны сразу, даже если список файлов ещё обновляется. Улучшена повторная загрузка при истечении временной ссылки. Карта South и штатный EXE по-прежнему управляются отдельно.",
   "mandatory": false,
   "package_format": "exe",
   "launch_exe": "MIDWAY.exe",
-  "published_at": "2026-12-19T22:05:44Z"
+  "published_at": "2026-12-19T23:41:25Z"
 }

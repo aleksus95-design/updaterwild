@@ -1,13 +1,13 @@
 {
-  "version": "1.0.19",
-  "notes": "В MIDWAY 1.0.19 моды и карту South можно удалить по отдельности.\n\n«Удалить моды» убирает установленные моды MIDWAY и их проверенные резервные копии, включая последний откат. Карта и SCUM.exe остаются на месте. Для следующей игры с модами потребуется загрузка.\n\n«Удалить карту South» убирает карту и возвращает штатный SCUM.exe. Обычные моды остаются на месте.\n\nПосле удаления лаунчер показывает количество файлов и объём удалённых данных. Изменённые комплекты защищены от удаления. Обе кнопки требуют подтверждения и не затрагивают сохранения.\n\nПеред обновлением закройте SCUM.",
-  "pub_date": "2026-12-19T22:05:44Z",
+  "version": "1.0.20",
+  "notes": "В MIDWAY 1.0.20 при удалении обычных модов видно, какой комплект и файл проверяет лаунчер и сколько данных уже прочитано. Проверка изменённых комплектов завершается раньше. Такие файлы остаются в резерве.\n\nКрестик и Alt+F4 останавливают проверку. Если лаунчер уже меняет файлы, окно закроется после завершения текущего действия. Уже удалённые комплекты не восстанавливаются.\n\nПосле удаления кнопки доступны сразу, даже если список файлов ещё обновляется. Улучшена повторная загрузка при истечении временной ссылки. Карта South и штатный EXE по-прежнему управляются отдельно.",
+  "pub_date": "2026-12-19T23:41:25Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.20.3029/MIDWAY.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUV2xtQVVYbGhrRmVETlhKY0QrZkc2c0l2dUU3cFZzZmlYT0xWT3ZrdXpkb2hZOWpxUWlFaElZL2xNbnpiM0pyNUtNZHVJU2hFZGR0cDhhY00yUWFuenJiallHUDVScmdjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzE3Nzk4CWZpbGU6TUlEV0FZLmV4ZQl2ZXJzaW9uOjEuMC4xOQp1UkRNcnRPZk5qU0gxanJJZld6L1hHTURHd2NoZ0g1MDlGK3RrZTU1ZjZFZktPMzRjeEVmb3daKzlHV0JQeVVNM1FOQm9hVFpBKzNOVnk5c2hFOW1CUT09Cg==",
-      "sha256": "8451f1a0acf9b7a7a760a2d1d4447e819e9ee0137ea779383884803707d0b86d",
-      "size": 34803200,
+      "url": "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.20.3030/MIDWAY.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUV2xtQVVYbGhrRlo5akNCUEd1VnFtMkhIbTdCNmV0RC9TTHZoQnJxUHIrSW03Q3dPb3NkUDgrc2VFcEpFejB3ZEJsazF5clkwbUtRdUpDbnJjdTdoZE4yVjZ5Rit1MkFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzIzNTM2CWZpbGU6TUlEV0FZLmV4ZQl2ZXJzaW9uOjEuMC4yMAoxUlUwdEl1ZFg1b1JLdmQyUnl2SkRRbTlxejUxK3I3YkpqVlV0TU56UERrNU1iamJ0YWhKRkhTMUNRNFJjcld6YmZxcFk3R0FFYXJidVo2TkNUdFhEdz09Cg==",
+      "sha256": "360a7f9f558022dc7b6964baf898af379075eee9dcc4b4ff28a00ab6165323a8",
+      "size": 34852864,
       "mirrors": [
         "https://raw.githubusercontent.com/aleksus95-design/updaterwild/main/MIDWAY.exe"
       ]
