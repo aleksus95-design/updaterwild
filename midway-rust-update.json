@@ -1,13 +1,13 @@
 {
-  "version": "1.0.17",
-  "notes": "В South исправили дублирование карты по M и обрезку зон у границы старого острова. Сохранены изменения пустыни и бункера Б03, а также диапазон меток игроков ±30 км.\n\nЗакройте SCUM и обновите MIDWAY до 1.0.17. При запуске с новой картой лаунчер установит карту и совместимый SCUM.exe. Имя файла карты осталось прежним. Отдельный Zones UI не требуется.",
-  "pub_date": "2026-12-17T19:56:53Z",
+  "version": "1.0.18",
+  "notes": "В MIDWAY 1.0.18 исправили кнопку «Очистить кэш». В настройках теперь видны размер загрузок и результат очистки. После успешной установки лаунчер убирает лишние копии файлов. Если моды и карта уже на месте, повторная проверка проходит без лишнего копирования.\n\nКарту South и локальные сохранения SCUM теперь можно удалить отдельно. Обе кнопки требуют подтверждения. Удаление сохранений также сбросит настройки игры. Обычная очистка кэша сохраняет установленную карту, активные моды, сохранения и настройки.\n\nПеред обновлением закройте SCUM.",
+  "pub_date": "2026-12-19T15:55:10Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.17.3027/MIDWAY.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUV2xtQVVYbGhrRmFRSmhtalJBK1JNK0VRNjQwMnpCbVJHSzgxZGZlRkx5Y0FJRnBibXBLbmsvYkxWVUdNRTdaUW5TQnZPTmxEWnZQeEw2azRHeE15Nk1NaE1kdUpsUEEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTM3MzQ1CWZpbGU6TUlEV0FZLmV4ZQl2ZXJzaW9uOjEuMC4xNwo5eFI5SjcycnJ0TUsrQUJNZncxYkdDQXFCRjhLSkpjT2xxdHJSVGQ5TWlDQjdlZklSWWpnQmlWZU5YYlJDK2JBWW50WjhVZ1VzM2FSUGNvRHdxNzlDUT09Cg==",
-      "sha256": "7e350c1b05c858c6d8128a5cea00f52bd5751509df0f607e51bc61afdbad90f6",
-      "size": 34573824,
+      "url": "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.19.3028/MIDWAY.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUV2xtQVVYbGhrRmIwSGpFQUw3MXVVRzlIeDZzeDVIdFBjcE1KN05RMnJ2UkJoTFh0QzNGUG1zWUdQT3RDdzUxUlJIS2RCSnZtaUxtaHdtZmZ4bEVHTm1zamJmTjl1NUFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Njk1NTQyCWZpbGU6TUlEV0FZLmV4ZQl2ZXJzaW9uOjEuMC4xOApSTzhJZmFNVnFXVERDS3Z1RURaV2Q5MmQxVS83Q3dWajg2bmo3eFFiMUh1YlhjQ3hnUWM2NUdzVzRIQUIzYmZoc2ZYbndhQ0hpam5yakhsSHJNMFlCUT09Cg==",
+      "sha256": "1f4f348e703f7fd6aa4c44d2e53b54481cbb7adb880b8ff8ced62c9b306f5837",
+      "size": 34764800,
       "mirrors": [
         "https://raw.githubusercontent.com/aleksus95-design/updaterwild/main/MIDWAY.exe"
       ]
