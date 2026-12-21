@@ -20,67 +20,297 @@ jobs:
       - name: Refresh expiring CDN links without exposing repository credentials
         shell: python
         run: |
-          import base64,datetime,json,os,time,urllib.error,urllib.parse,urllib.request
-          public=os.environ['PUBLIC_REPO']; assert public=='aleksus95-design/updaterwild'
-          private_token=os.environ['PRIVATE_READ_TOKEN']; write_token=os.environ['PUBLIC_WRITE_TOKEN']
-          assert private_token and write_token
+          import base64
+          import datetime
+          import errno
+          import http.client
+          import json
+          import math
+          import os
+          import re
+          import socket
+          import time
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          from email.utils import parsedate_to_datetime
+
+          TAG = 'client-20261121'
+          MIN_SIZE = 10 * 1024**2
+          BUNDLE = 'MIDWAY-small-mods.zip'
+          DIRECT_ASSET = object()
+          # Both profiles at this tag published all .pak names at 5821d68, then the
+          # large files + bundle at 52d239e. Additions are allowed in either profile.
+          large = '''
+          Audio Backpacks BinaryRifle Camper Core Generator Ghost GuardianK9 Horse Huey Locator MH6
+          MODPlus MenuMusic MiG29 MilitaryChest Minigun Mining RCCar Raptor Robot Roulette ScoutDrone
+          Skyline Spartan SpyHypersport Tank Thermal V22 Vector Yacht ZIL
+          '''.split()
+          small = '''
+          Aircraft ArchVile Archery Building CCTV CargoRobots Carry500 Cart Cauldron Chest Coins
+          Compatibility Config Crafting Darts Deep Garden GasTank Gym Helicopters Kamaz LFQuests
+          Localization Map MemoryModules Menu Network Oxygen PetCommon Projections PyramidHead RailTurret
+          Railgun Registry RemoteCleanup ResurrectionCoin Sentries ServerCommands Shop SilverDrone
+          StalkerArcher TransportPaint VehicleQuota Vehicles WeaponKit WolfPet ZoneGrenade
+          '''.split()
+          REQUIRED_LINKS = {f'MIDWAY_CLIENT_{stem}_2_P.pak' for stem in large} | {BUNDLE}
+          REQUIRED_FILES = REQUIRED_LINKS | {f'MIDWAY_CLIENT_{stem}_2_P.pak' for stem in small}
+
           class NoRedirect(urllib.request.HTTPRedirectHandler):
-              def redirect_request(self,*args):return None
-          def api(path,token,body=None,accept='application/vnd.github+json'):
-              url='https://api.github.com/repos/'+path
-              headers={'Authorization':'Bearer '+token,'Accept':accept,'User-Agent':'MIDWAY-profile-links','X-GitHub-Api-Version':'2022-11-28'}
-              if body is not None:headers['Content-Type']='application/json'
-              req=urllib.request.Request(url,None if body is None else json.dumps(body).encode(),headers,method='PUT' if body is not None else 'GET')
-              for attempt in range(3):
+              def redirect_request(self, *args):
+                  return None
+
+          class UnconfirmedWrite(RuntimeError):
+              pass
+
+          def secondary_rate_limit(error):
+              try:
+                  data = json.loads(error.read(8192))
+                  message = data.get('message') if isinstance(data, dict) else None
+                  return isinstance(message, str) and 'secondary rate limit' in message.casefold()
+              except (ValueError, TypeError, OSError, http.client.HTTPException):
+                  return False
+
+          def retry_delay(headers, code, attempt):
+              delay = 10 * attempt
+              hint = headers.get('Retry-After')
+              try:
+                  if hint is not None:
+                      seconds = int(hint) if hint.isdecimal() else parsedate_to_datetime(hint).timestamp() - time.time()
+                      delay = max(delay, seconds)
+                  if headers.get('X-RateLimit-Remaining') == '0' and (not hint or 'X-RateLimit-Reset' in headers):
+                      delay = max(delay, int(headers['X-RateLimit-Reset']) - time.time())
+                  elif code in (403, 429) and hint is None:
+                      delay = max(delay, 60)
+              except (AttributeError, KeyError, ValueError, OverflowError, TypeError):
+                  raise RuntimeError('Invalid GitHub rate-limit timing hint') from None
+              return delay
+
+          def github_request(url, operation, deadline, *, token=None, mode='json', body=None,
+                             optional=False, before_write=None):
+              headers = {'User-Agent': 'MIDWAY-profile-links',
+                         'Accept': 'application/vnd.github+json' if mode == 'json' else 'application/octet-stream'}
+              if token is not None:
+                  headers['Authorization'] = 'Bearer ' + token
+                  headers['X-GitHub-Api-Version'] = '2022-11-28'
+              if mode == 'redirect':
+                  headers['Range'] = 'bytes=0-0'
+              data = None
+              if body is not None:
+                  headers['Content-Type'] = 'application/json'
+                  data = json.dumps(body).encode()
+              request = urllib.request.Request(url, data=data, headers=headers,
+                                               method='PUT' if body is not None else 'GET')
+              opener = urllib.request.build_opener(NoRedirect)
+              for attempt in range(1, 4):
+                  if before_write is not None:
+                      before_write(0, retry=attempt > 1)
+                  remaining = deadline - time.monotonic()
+                  if remaining <= 1:
+                      raise RuntimeError(f'{operation}: job request budget exhausted')
                   try:
-                      with urllib.request.build_opener(NoRedirect).open(req,timeout=30) as response:return json.loads(response.read())
+                      with opener.open(request, timeout=min(30, remaining)) as response:
+                          if mode != 'json':
+                              if mode == 'asset' and response.status == 200:
+                                  return DIRECT_ASSET
+                              raise RuntimeError(f'{operation}: expected a CDN redirect (HTTP {response.status})')
+                          if body is not None:
+                              return
+                          try:
+                              value = json.load(response)
+                              if value is None:
+                                  raise ValueError()
+                              return value
+                          except (ValueError, UnicodeError):
+                              raise RuntimeError(f'{operation}: invalid JSON response') from None
                   except urllib.error.HTTPError as error:
-                      code=error.code
-                      if code==302 and accept=='application/octet-stream':
-                          link=error.headers['Location'];error.close();return link
-                      error.close()
-                      if code==404:raise LookupError('not found') from None
-                      if code in (403,429,500,502,503,504) and attempt<2:time.sleep(10*(attempt+1));continue
-                      raise RuntimeError('GitHub API failed HTTP '+str(code)) from None
-          index_path=public+'/contents/private_links.json'
-          previous={};blob=None
-          try:
-              current=api(index_path,write_token);blob=current['sha'];previous=json.loads(base64.b64decode(current['content']))
-          except LookupError:pass
-          result={'schema':1,'linkExpiryVersion':2,'generated':int(time.time()),'profiles':{}}
-          refreshed=0
-          for profile,repo in [('pvp','PvP'),('pve','PvE')]:
-              release=api('aleksus95-design/'+repo+'/releases/tags/client-20261121',private_token)
-              files=[]
-              for page in (1,2,3):
-                  rows=api('aleksus95-design/'+repo+'/releases/'+str(release['id'])+'/assets?per_page=100&page='+str(page),private_token)
-                  files.extend(rows)
-                  if len(rows)<100:break
-              assert len(files)==80 and all(f['state']=='uploaded' for f in files)
-              files=[f for f in files if f['size']>=10*1024**2]
-              assert len(files)==33 and any(f['name']=='MIDWAY-small-mods.zip' for f in files)
-              old=previous.get('profiles',{}).get(profile,{}).get('files',{}) if previous.get('linkExpiryVersion')==2 else {}
-              links={}
-              for item in files:
-                  name=item['name'];digest=item['digest'].removeprefix('sha256:');entry=old.get(name,{})
-                  if entry.get('expires',0)>time.time()+1500 and entry.get('sha256')==digest:
-                      links[name]=entry;continue
-                  # Query nonce prevents an upstream cached redirect from retaining an old expiry.
-                  path='aleksus95-design/'+repo+'/releases/assets/'+str(item['id'])+'?fresh='+str(int(time.time()))
-                  link=api(path,private_token,accept='application/octet-stream')
-                  parts=urllib.parse.urlsplit(link)
-                  assert parts.scheme=='https' and parts.hostname=='release-assets.githubusercontent.com'
-                  assert not parts.username and not parts.password and not parts.fragment and parts.port in (None,443)
-                  deadline=urllib.parse.parse_qs(parts.query)['se'][0]
-                  expiry=datetime.datetime.fromisoformat(deadline.replace('Z','+00:00')).timestamp()
-                  jwt=urllib.parse.parse_qs(parts.query)['jwt'][0].split('.')[1]
-                  jwt_exp=json.loads(base64.urlsafe_b64decode(jwt+'==='))['exp']
-                  expiry=min(expiry,jwt_exp)
-                  assert expiry>time.time()+1500
-                  links[name]={'url':link,'expires':expiry,'size':item['size'],'sha256':digest}
-                  refreshed+=1;time.sleep(0.15)
-              result['profiles'][profile]={'release':'client-20261121','files':links}
-          payload={'message':'Refresh temporary MIDWAY download links','content':base64.b64encode(json.dumps(result,separators=(',',':')).encode()).decode()}
-          if blob:payload['sha']=blob
-          api(index_path,write_token,payload)
-          print('Validated 66 private asset links; refreshed',refreshed)
+                      code, headers = error.code, error.headers
+                      with error:
+                          limited = code == 403 and ('Retry-After' in headers or headers.get('X-RateLimit-Remaining') == '0')
+                          if code == 403 and token is not None and not limited:
+                              limited = secondary_rate_limit(error)
+                      if (mode == 'asset' and code == 302) or (mode == 'redirect' and code in (302, 307)):
+                          return headers.get('Location')
+                      if optional and code == 404:
+                          return None
+                      reason = f'HTTP {code}'
+                      if body is not None and 500 <= code < 600:
+                          raise UnconfirmedWrite(f'{operation}: {reason}') from None
+                      retryable = limited or code == 429 or (body is None and code in (500, 502, 503, 504))
+                      if not retryable:
+                          raise RuntimeError(f'{operation}: {reason}') from None
+                      delay = retry_delay(headers, code, attempt)
+                  except ValueError:
+                      # urllib can include the raw header or URL in parsing errors.
+                      raise RuntimeError(f'{operation}: invalid HTTP request or response') from None
+                  except (OSError, http.client.HTTPException) as error:
+                      cause = error.reason if isinstance(error, urllib.error.URLError) else error
+                      reason = 'transport failure'
+                      if body is not None:
+                          raise UnconfirmedWrite(f'{operation}: {reason}') from None
+                      transient = isinstance(cause, (TimeoutError, ConnectionError, http.client.IncompleteRead))
+                      if isinstance(cause, OSError):
+                          transient |= cause.errno in (socket.EAI_AGAIN, errno.ENETUNREACH, errno.EHOSTUNREACH, errno.ETIMEDOUT)
+                      if not transient:
+                          raise RuntimeError(f'{operation}: {reason}') from None
+                      delay = 10 * attempt
+                  if attempt == 3 or delay > 120 or time.monotonic() + delay + 1 >= deadline:
+                      raise RuntimeError(f'{operation}: {reason} after {attempt} attempt(s); retry limit reached')
+                  if before_write is not None:
+                      before_write(delay)
+                  time.sleep(delay)
+
+          def api(path, token, operation, deadline, **options):
+              return github_request('https://api.github.com/repos/' + path, operation, deadline, token=token, **options)
+
+          def index_sha(index):
+              if index is None:
+                  return None
+              blob = index.get('sha') if isinstance(index, dict) else None
+              if not isinstance(blob, str) or not blob:
+                  raise RuntimeError('Existing index has no blob SHA')
+              return blob
+
+          def asset_redirect(root, repo, item, token, operation, deadline):
+              path = root + 'assets/' + str(item['id'])
+              # The nonce avoids a cached API redirect with an old expiry.
+              redirect = api(path + '?fresh=' + str(int(time.time())), token, operation, deadline, mode='asset')
+              if redirect is not DIRECT_ASSET:
+                  return redirect
+              name = item['name']
+              expected = f'https://github.com/aleksus95-design/{repo}/releases/download/{TAG}/' + urllib.parse.quote(name, safe='')
+              if name in ('.', '..') or '/' in name or '\\' in name or item.get('browser_download_url') != expected:
+                  raise RuntimeError(f'{operation}: invalid public download URL')
+              redirect = github_request(expected, operation + ' public download', deadline, mode='redirect')
+              # This public URL names the asset. Check that the originally listed ID
+              # still exists with the same metadata after requesting its redirect.
+              current = api(path, token, operation + ' metadata', deadline)
+              fields = ('id', 'name', 'size', 'digest', 'state', 'browser_download_url')
+              if not isinstance(current, dict) or any(
+                  type(current.get(key)) is not type(item[key]) or current[key] != item[key] for key in fields
+              ):
+                  raise RuntimeError(f'{operation}: release asset metadata changed')
+              return redirect
+
+          def expiry_of(url, operation):
+              try:
+                  if not isinstance(url, str) or any(ord(char) <= 32 or ord(char) == 127 for char in url):
+                      raise ValueError()
+                  parts = urllib.parse.urlsplit(url)
+                  if (parts.scheme != 'https' or parts.hostname != 'release-assets.githubusercontent.com'
+                          or parts.username is not None or parts.password is not None
+                          or parts.fragment or parts.port not in (None, 443)):
+                      raise ValueError()
+                  query = urllib.parse.parse_qs(parts.query)
+                  deadline = datetime.datetime.fromisoformat(query['se'][0].replace('Z', '+00:00'))
+                  if deadline.tzinfo is None:
+                      raise ValueError()
+                  jwt = query['jwt'][0].split('.')[1]
+                  jwt_exp = json.loads(base64.urlsafe_b64decode(jwt + '==='))['exp']
+                  if type(jwt_exp) not in (int, float) or not math.isfinite(jwt_exp):
+                      raise ValueError()
+                  return min(deadline.timestamp(), jwt_exp)
+              except (AttributeError, ValueError, IndexError, KeyError, TypeError, OverflowError, OSError):
+                  raise RuntimeError(f'{operation}: invalid CDN redirect or expiry') from None
+
+          def refresh():
+              public = os.environ['PUBLIC_REPO']
+              if public != 'aleksus95-design/updaterwild':
+                  raise RuntimeError('Refresh is restricted to the publishing repository')
+              read = os.environ['PRIVATE_READ_TOKEN']
+              write = os.environ['PUBLIC_WRITE_TOKEN']
+              if not read or not write:
+                  raise RuntimeError('Missing repository credentials')
+              # Reserve time for the runner to finish within the 15-minute job timeout.
+              deadline = time.monotonic() + 13 * 60
+              index_path = public + '/contents/private_links.json'
+              current = api(index_path, write, 'read index', deadline, optional=True)
+              blob = index_sha(current)
+              result = {'schema': 1, 'linkExpiryVersion': 2, 'generated': int(time.time()), 'profiles': {}}
+              for profile, repo in [('pvp', 'PvP'), ('pve', 'PvE')]:
+                  root = 'aleksus95-design/' + repo + '/releases/'
+                  context = f'{profile} {TAG}'
+                  release = api(root + 'tags/' + TAG, read, context + ' release', deadline)
+                  if not isinstance(release, dict) or type(release.get('id')) is not int or release['id'] <= 0:
+                      raise RuntimeError(f'{context}: invalid release ID')
+                  files = {}
+                  ids = set()
+                  page = 1
+                  while True:
+                      path = root + str(release['id']) + '/assets?per_page=100&page=' + str(page)
+                      rows = api(path, read, f'{context} asset page {page}', deadline)
+                      if not isinstance(rows, list) or len(rows) > 100:
+                          raise RuntimeError(f'{context}: invalid asset page {page}')
+                      for row in rows:
+                          if not isinstance(row, dict):
+                              raise RuntimeError(f'{context}: invalid asset metadata on page {page}')
+                          name, asset_id, size = row.get('name'), row.get('id'), row.get('size')
+                          if (not isinstance(name, str) or not name or type(asset_id) is not int or asset_id <= 0
+                                  or type(size) is not int or size < 0 or (name in REQUIRED_FILES and size == 0)):
+                              raise RuntimeError(f'{context}: invalid asset metadata on page {page}')
+                          if name in files or asset_id in ids:
+                              raise RuntimeError(f'{context}: duplicate asset on page {page}')
+                          ids.add(asset_id)
+                          files[name] = row
+                      if len(rows) < 100:
+                          break
+                      page += 1
+                  eligible = {name for name, f in files.items() if f['size'] >= MIN_SIZE}
+                  missing = REQUIRED_FILES - files.keys()
+                  missing_links = REQUIRED_LINKS - eligible
+                  pending = sum(f.get('state') != 'uploaded' for f in files.values())
+                  if missing or missing_links or pending:
+                      raise RuntimeError(f'{context}: {len(files)} assets, {len(eligible)} eligible, {pending} not uploaded, '
+                                         f'{len(missing)} required files missing, {len(missing_links)} required links missing')
+                  links = {}
+                  for name, item in files.items():
+                      if name not in eligible:
+                          continue
+                      operation = f'{context} asset {item["id"]}'
+                      value = item.get('digest')
+                      if not isinstance(value, str) or not re.fullmatch(r'sha256:[0-9a-fA-F]{64}', value):
+                          raise RuntimeError(f'{operation}: missing or invalid SHA-256 digest')
+                      digest = value.removeprefix('sha256:').lower()
+                      # Index entries carry no GitHub asset ID. The same bytes can
+                      # be uploaded as a different asset, so request the current ID.
+                      link = asset_redirect(root, repo, item, read, operation, deadline)
+                      expiry = expiry_of(link, operation)
+                      if expiry <= time.time() + 1500:
+                          raise RuntimeError(f'{operation}: insufficient redirect lifetime')
+                      links[name] = {'url': link, 'expires': expiry, 'size': item['size'], 'sha256': digest}
+                      time.sleep(0.15)
+                  result['profiles'][profile] = {'release': TAG, 'files': links}
+
+              # Scheduled starts are best effort. The index's usable lifetime is
+              # limited by the earliest entry expiry, regardless of the cron interval.
+              earliest = min(entry['expires'] for p in result['profiles'].values() for entry in p['files'].values())
+
+              def verify_write(wait, retry=False):
+                  if retry:
+                      actual = api(index_path, write, 'check index before retry', deadline, optional=True)
+                      if index_sha(actual) != blob:
+                          raise RuntimeError('Index changed before write retry')
+                  if earliest <= time.time() + 1500 + wait:
+                      raise RuntimeError('Insufficient link lifetime at publication')
+
+              content = json.dumps(result, separators=(',', ':')).encode()
+              payload = {'message': 'Refresh temporary MIDWAY download links', 'content': base64.b64encode(content).decode()}
+              if blob is not None:
+                  payload['sha'] = blob
+              try:
+                  api(index_path, write, 'publish index', deadline, body=payload, before_write=verify_write)
+              except UnconfirmedWrite:
+                  # The server may have applied the write. Never replay a stale SHA.
+                  actual = api(index_path, write, 'confirm index', deadline, optional=True)
+                  try:
+                      confirmed = actual is not None and base64.b64decode(actual['content']) == content
+                  except (ValueError, KeyError, TypeError):
+                      confirmed = False
+                  if not confirmed:
+                      raise RuntimeError('Index write unconfirmed after readback') from None
+              total = sum(len(p['files']) for p in result['profiles'].values())
+              print('Validated', total, 'private asset links')
+              print('Earliest link expiry (Unix time):', int(earliest))
+
+          if __name__ == '__main__':
+              refresh()
