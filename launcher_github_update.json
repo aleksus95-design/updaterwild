@@ -1,16 +1,16 @@
 {
-  "version": "2026.12.20.3030",
+  "version": "2026.12.26.3031",
   "channel": "plain",
-  "url": "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.20.3030/MIDWAY.exe",
+  "url": "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.26.3031/MIDWAY.exe",
   "urls": [
-    "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.20.3030/MIDWAY.exe",
+    "https://github.com/aleksus95-design/updaterwild/releases/download/launcher-2026.12.26.3031/MIDWAY.exe",
     "https://raw.githubusercontent.com/aleksus95-design/updaterwild/main/MIDWAY.exe"
   ],
-  "sha256": "360a7f9f558022dc7b6964baf898af379075eee9dcc4b4ff28a00ab6165323a8",
-  "size": 34852864,
-  "notes": "В MIDWAY 1.0.20 при удалении обычных модов видно, какой комплект и файл проверяет лаунчер и сколько данных уже прочитано. Проверка изменённых комплектов завершается раньше. Такие файлы остаются в резерве.\n\nКрестик и Alt+F4 останавливают проверку. Если лаунчер уже меняет файлы, окно закроется после завершения текущего действия. Уже удалённые комплекты не восстанавливаются.\n\nПосле удаления кнопки доступны сразу, даже если список файлов ещё обновляется. Улучшена повторная загрузка при истечении временной ссылки. Карта South и штатный EXE по-прежнему управляются отдельно.",
+  "sha256": "49d6cef7d6e592e395235e0de4f73dffa65a5ece5232e72f72d98a6411ebca5c",
+  "size": 35054080,
+  "notes": "Перед обновлением закройте SCUM.\n\nВ MIDWAY 1.0.22 исправили повторное удаление модов и восстановление штатного SCUM.exe при удалении South. Кнопка «Удалить моды» убирает обычный комплект. Для возврата штатного EXE используйте «Настройки» → «Удалить карту South».\n\nПри сбросе сохранений лаунчер переносит локальные сохранения и настройки в %LOCALAPPDATA%\\MIDWAY-SCUM-Backups и показывает путь к резерву.\n\nПеред запуском MIDWAY проверяет соседние папки в Paks. Посторонние пакеты переносятся в SCUM\\Content\\MIDWAYNextState\\foreign-paks. Изменённые комплекты при удалении сохраняются отдельно в MIDWAYNextState\\recovered.\n\nПосле успешного обновления лаунчер убирает свои временные папки рядом с MIDWAY.exe, в том числе с рабочего стола. Незавершённые обновления и папки с посторонними файлами сохраняются.",
   "mandatory": false,
   "package_format": "exe",
   "launch_exe": "MIDWAY.exe",
-  "published_at": "2026-12-19T23:41:25Z"
+  "published_at": "2026-12-26T04:58:31Z"
 }
